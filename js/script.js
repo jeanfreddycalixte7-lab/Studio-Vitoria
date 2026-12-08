@@ -4,6 +4,7 @@
     var whatsappMessage = CONFIG.whatsappMensagem;
     var whatsappLink = 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(whatsappMessage);
 
+    document.querySelectorAll('.js-wa-link').forEach(function(el){ el.setAttribute('href', whatsappLink); });
     var waFloat = document.getElementById('waFloat');
     if (waFloat) waFloat.setAttribute('href', whatsappLink);
 

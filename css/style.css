@@ -272,3 +272,6 @@ em{font-style:italic;color:var(--accent)}
 .ba-cal-nav{margin-bottom:10px}
 .ba-slots{max-width:560px}
 @media(min-width:701px){.ba-day{min-height:0;aspect-ratio:1.25}}
+
+/* certificados: cartões uniformes */
+.cert-item img{aspect-ratio:3/1.15;object-fit:contain;background:#fcf9ef}

@@ -1,7 +1,7 @@
-# Studio Vitoria Farasco — dados do cliente (by BELIVA)
+# Studio Vitória Farasco — dados do cliente (by BELIVA)
 
 ## Contato
-- Nome: Studio Vitoria Farasco (Lash Design / Sobrancelhas)
+- Nome: Studio Vitória Farasco (Lash Design / Sobrancelhas)
 - Profissional: Vitória Farasco
 - WhatsApp: (11) 99753-7881  →  5511997537881
 - Instagram: @vitoriafarasco.designer_

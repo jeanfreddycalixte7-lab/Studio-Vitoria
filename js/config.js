@@ -2,10 +2,10 @@
    DADOS DO STUDIO — edite aqui sem mexer no resto do código
    ============================================================ */
 var CONFIG = {
-  nome: "Studio Vitoria Farasco",
+  nome: "Studio Vitória Farasco",
   // WhatsApp: DDI + DDD + número, só dígitos
   whatsapp: "5511997537881",
-  whatsappMensagem: "Olá! Gostaria de tirar uma dúvida sobre o Studio Vitoria Farasco.",
+  whatsappMensagem: "Olá! Gostaria de tirar uma dúvida sobre o Studio Vitória Farasco.",
   // Link do Event Type no Cal.com (sem parâmetros)
   calLink: "https://cal.com/jean-freddy-calixte-of3lqh/agendamento-studio-vitoria",
   instagram: "https://instagram.com/vitoriafarasco.designer_",

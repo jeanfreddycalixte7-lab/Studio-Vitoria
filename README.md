@@ -1,4 +1,4 @@
-# Studio Vitoria Farasco — site (by BELIVA)
+# Studio Vitória Farasco — site (by BELIVA)
 
 Site estático (HTML + CSS + JS). Sem build, sem dependências.
 
