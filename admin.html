@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel | Studio Vitoria Farasco</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin">
+  <header class="adm-head">
+    <div><strong class="adm-title">Painel do studio</strong><small>Studio Vitoria Farasco</small></div>
+    <div id="adm-user" hidden><button id="adm-logout" class="ba-ghost" type="button">Sair</button></div>
+  </header>
+  <main class="adm-main">
+    <section id="adm-login" class="adm-card" hidden>
+      <h1>Entrar</h1>
+      <form id="adm-login-form" class="ba-form">
+        <label>E-mail<input type="email" name="email" autocomplete="username" required></label>
+        <label>Senha<input type="password" name="password" autocomplete="current-password" required></label>
+        <button class="ba-primary" type="submit">Entrar</button>
+        <p id="adm-login-msg" class="ba-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <div id="adm-app" hidden>
+      <section class="adm-card">
+        <div class="adm-toolbar">
+          <h2>Agendamentos</h2>
+          <div class="ba-tabs" id="adm-filter" role="tablist">
+            <button type="button" data-f="today" class="is-on">Hoje</button>
+            <button type="button" data-f="week">7 dias</button>
+            <button type="button" data-f="future">Futuros</button>
+            <button type="button" data-f="past">Passados</button>
+          </div>
+        </div>
+        <p id="adm-msg" class="ba-hint" role="status"></p>
+        <div id="adm-list" class="adm-list"></div>
+      </section>
+
+      <section class="adm-card">
+        <h2>Bloquear horário</h2>
+        <p class="ba-hint">Use para folgas, imprevistos ou compromissos. O horário some da agenda do site.</p>
+        <form id="adm-block-form" class="ba-form adm-inline">
+          <label>Dia<input type="date" name="date" required></label>
+          <label>Início<input type="time" name="start" required value="14:00"></label>
+          <label>Fim<input type="time" name="end" required value="20:00"></label>
+          <label>Motivo<input type="text" name="reason" maxlength="80" placeholder="opcional"></label>
+          <button class="ba-primary" type="submit">Bloquear</button>
+        </form>
+        <div id="adm-blocks" class="adm-list"></div>
+      </section>
+    </div>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

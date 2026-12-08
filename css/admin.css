@@ -1,0 +1,27 @@
+.admin{background:var(--soft);min-height:100vh}
+.adm-head{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;background:var(--surface);border-bottom:1px solid var(--line)}
+.adm-title{font-family:"Playfair Display",serif;font-size:20px;display:block}
+.adm-head small{font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.adm-main{max-width:920px;margin:0 auto;padding:22px 14px 60px;display:flex;flex-direction:column;gap:18px}
+.adm-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.adm-card h1,.adm-card h2{font-size:22px;margin-bottom:12px}
+.adm-toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.adm-toolbar .ba-tabs{margin:0;flex-wrap:wrap}
+.adm-toolbar .ba-tabs button{padding:8px 14px;min-height:40px}
+.adm-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.adm-day{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-top:10px}
+.adm-item{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:6px}
+.adm-item.is-cancelled{opacity:.55}
+.adm-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;align-items:baseline}
+.adm-time{font-weight:700;font-size:16px}
+.adm-name{font-weight:700}
+.adm-sub{font-size:12px;color:var(--muted)}
+.adm-note{font-size:12px;background:var(--soft);padding:8px 10px;border-radius:8px}
+.adm-badge{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:20px;background:var(--soft);color:var(--accent)}
+.adm-badge.cancelled,.adm-badge.no_show{background:#fdf1ef;color:#8a3a2e}
+.adm-badge.completed{background:#eef5ee;color:#3b6b3d}
+.adm-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.adm-actions button,.adm-actions a{min-height:40px;padding:0 14px;font-size:12px}
+.adm-inline{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;align-items:end}
+.adm-inline .ba-primary{min-height:46px}
+@media(max-width:600px){.adm-card{padding:16px 14px}.adm-actions>*{flex:1 1 40%}}
