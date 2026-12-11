@@ -4,21 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Painel administrativo do Studio Vitória Farasco (acesso restrito).">
+  <meta name="theme-color" content="#ffffff">
   <title>Painel | Studio Vitória Farasco</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/admin.css">
 </head>
 <body class="admin">
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
   <header class="adm-head">
-    <div><strong class="adm-title">Painel do studio</strong><small>Studio Vitória Farasco</small></div>
+    <div><span class="adm-title">Painel do studio</span><small>Studio Vitória Farasco</small></div>
     <div id="adm-user" hidden><button id="adm-logout" class="ba-ghost" type="button">Sair</button></div>
   </header>
-  <main class="adm-main">
-    <section id="adm-login" class="adm-card" hidden>
-      <h1>Entrar</h1>
+  <main class="adm-main" id="conteudo" tabindex="-1">
+    <h1 class="sr-only">Painel do studio</h1>
+
+    <section id="adm-login" class="adm-card" hidden aria-labelledby="adm-login-title">
+      <h2 id="adm-login-title">Entrar</h2>
       <form id="adm-login-form" class="ba-form">
         <label>E-mail<input type="email" name="email" autocomplete="username" required></label>
         <label>Senha<input type="password" name="password" autocomplete="current-password" required></label>
@@ -28,24 +32,42 @@
     </section>
 
     <div id="adm-app" hidden>
-      <section class="adm-card">
+      <section class="adm-card" aria-labelledby="adm-ag-title">
         <div class="adm-toolbar">
-          <h2>Agendamentos</h2>
-          <div class="ba-tabs" id="adm-filter" role="tablist">
-            <button type="button" data-f="today" class="is-on">Hoje</button>
-            <button type="button" data-f="week">7 dias</button>
-            <button type="button" data-f="future">Futuros</button>
-            <button type="button" data-f="past">Passados</button>
+          <h2 id="adm-ag-title">Agendamentos</h2>
+          <div class="ba-tabs" id="adm-filter" role="group" aria-label="Período">
+            <button type="button" data-f="today" class="is-on" aria-pressed="true">Hoje</button>
+            <button type="button" data-f="week" aria-pressed="false">7 dias</button>
+            <button type="button" data-f="future" aria-pressed="false">Futuros</button>
+            <button type="button" data-f="past" aria-pressed="false">Passados</button>
           </div>
         </div>
+        <label class="adm-search">Buscar por nome, telefone ou código<input type="search" id="adm-search" autocomplete="off" placeholder="Ex.: Maria, 11 98888, AD1D6771"></label>
         <p id="adm-msg" class="ba-hint" role="status"></p>
         <div id="adm-list" class="adm-list"></div>
       </section>
 
-      <section class="adm-card">
-        <h2>Bloquear horário</h2>
-        <p class="ba-hint">Use para folgas, imprevistos ou compromissos. O horário some da agenda do site.</p>
-        <form id="adm-block-form" class="ba-form adm-inline">
+      <section class="adm-card" aria-labelledby="adm-new-title">
+        <h2 id="adm-new-title">Novo agendamento manual</h2>
+        <p class="ba-hint">Para clientes que marcam por telefone ou pessoalmente. O sistema impede horário duplicado.</p>
+        <details class="adm-details">
+          <summary>Abrir formulário</summary>
+          <form id="adm-new-form" class="ba-form adm-grid">
+            <label>Serviço<select name="service" required></select></label>
+            <label>Dia<input type="date" name="date" required></label>
+            <label>Horário<input type="time" name="time" required step="300"></label>
+            <label>Nome da cliente<input type="text" name="name" required minlength="2" maxlength="80" autocomplete="off"></label>
+            <label>Telefone (com DDD)<input type="tel" name="phone" required inputmode="tel" autocomplete="off"></label>
+            <label>Observações<input type="text" name="notes" maxlength="300" autocomplete="off"></label>
+            <button class="ba-primary" type="submit">Agendar</button>
+          </form>
+        </details>
+      </section>
+
+      <section class="adm-card" aria-labelledby="adm-block-title">
+        <h2 id="adm-block-title">Bloquear horário</h2>
+        <p class="ba-hint">Use para folgas, feriados e imprevistos. O horário some da agenda do site.</p>
+        <form id="adm-block-form" class="ba-form adm-grid">
           <label>Dia<input type="date" name="date" required></label>
           <label>Início<input type="time" name="start" required value="14:00"></label>
           <label>Fim<input type="time" name="end" required value="20:00"></label>
@@ -53,6 +75,15 @@
           <button class="ba-primary" type="submit">Bloquear</button>
         </form>
         <div id="adm-blocks" class="adm-list"></div>
+      </section>
+
+      <section class="adm-card" aria-labelledby="adm-svc-title">
+        <h2 id="adm-svc-title">Serviços e preços</h2>
+        <p class="ba-hint">Ajuste a duração (em minutos), o preço e se o serviço aparece para agendamento. Preços e durações já agendados não mudam.</p>
+        <details class="adm-details">
+          <summary>Editar serviços</summary>
+          <div id="adm-services" class="adm-list"></div>
+        </details>
       </section>
     </div>
   </main>

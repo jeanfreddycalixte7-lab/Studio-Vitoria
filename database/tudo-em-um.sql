@@ -1,8 +1,8 @@
 -- Studio Vitoria Farasco: TUDO EM UM (tabelas + segurança + serviços/preços). Cole no SQL Editor do Supabase e clique Run.
 -- =====================================================================
 -- Studio Vitoria Farasco — sistema de agendamento (Supabase / PostgreSQL)
--- Execute este arquivo inteiro no SQL Editor do Supabase (uma vez).
--- Depois execute database/seed.sql.
+-- Execute no SQL Editor do Supabase (uma vez), depois database/seed.sql.
+-- Atalho: database/tudo-em-um.sql já contém schema.sql + seed.sql.
 -- Fuso do studio: America/Sao_Paulo
 -- =====================================================================
 
@@ -234,6 +234,59 @@ begin
 end;
 $$;
 
+-- ---------- Agendamento manual pela administradora (telefone / presencial) ----------
+-- Só funciona para quem está em public.profiles. Respeita conflitos e bloqueios;
+-- não aplica antecedência mínima nem limite por telefone (a Vitória decide).
+
+create or replace function public.admin_create_appointment(
+  p_service_id uuid, p_starts_at timestamptz, p_name text, p_phone text, p_notes text default null
+) returns jsonb
+language plpgsql volatile security definer set search_path = public as $$
+declare
+  sv services%rowtype;
+  v_name text := regexp_replace(btrim(coalesce(p_name, '')), '\s+', ' ', 'g');
+  v_phone text := public.normalize_phone(p_phone);
+  v_notes text := nullif(btrim(coalesce(p_notes, '')), '');
+  v_ends timestamptz; a appointments%rowtype;
+begin
+  if not public.is_admin() then
+    return jsonb_build_object('ok', false, 'error', 'forbidden', 'message', 'Sem permissão.');
+  end if;
+  if char_length(v_name) < 2 or char_length(v_name) > 80 then
+    return jsonb_build_object('ok', false, 'error', 'invalid_name', 'message', 'Informe o nome da cliente.');
+  end if;
+  if v_phone !~ '^[1-9][0-9][2-9][0-9]{7,8}$' then
+    return jsonb_build_object('ok', false, 'error', 'invalid_phone', 'message', 'Telefone inválido (use DDD + número).');
+  end if;
+  if v_notes is not null and char_length(v_notes) > 300 then
+    return jsonb_build_object('ok', false, 'error', 'invalid_notes', 'message', 'Observação muito longa (máx. 300).');
+  end if;
+  select * into sv from services where id = p_service_id and active;
+  if not found then
+    return jsonb_build_object('ok', false, 'error', 'invalid_service', 'message', 'Serviço indisponível.');
+  end if;
+  if p_starts_at < now() - interval '2 hours' then
+    return jsonb_build_object('ok', false, 'error', 'in_past', 'message', 'Esse horário já passou.');
+  end if;
+
+  v_ends := p_starts_at + make_interval(mins => sv.duration_minutes);
+  if exists (select 1 from blocked_times b where tstzrange(b.starts_at, b.ends_at, '[)') && tstzrange(p_starts_at, v_ends, '[)')) then
+    return jsonb_build_object('ok', false, 'error', 'blocked', 'message', 'Esse horário está bloqueado na agenda. Remova o bloqueio primeiro.');
+  end if;
+
+  begin
+    insert into appointments (service_id, service_name, price_cents, customer_name, customer_phone, notes, starts_at, ends_at)
+    values (sv.id, sv.group_name || ' — ' || sv.name, sv.price_cents, v_name, v_phone, v_notes, p_starts_at, v_ends)
+    returning * into a;
+  exception when exclusion_violation then
+    return jsonb_build_object('ok', false, 'error', 'slot_taken', 'message', 'Já existe um agendamento nesse horário.');
+  end;
+
+  return jsonb_build_object('ok', true, 'code', a.code, 'service', a.service_name,
+    'starts_at', a.starts_at, 'ends_at', a.ends_at, 'name', a.customer_name);
+end;
+$$;
+
 -- ---------- Segurança: RLS + permissões mínimas ----------
 
 alter table public.profiles       enable row level security;
@@ -278,6 +331,7 @@ grant execute on function public.get_available_days(uuid, date, date) to anon, a
 grant execute on function public.create_appointment(uuid, timestamptz, text, text, text) to anon, authenticated;
 grant execute on function public.cancel_appointment(text, text) to anon, authenticated;
 grant execute on function public.is_admin() to authenticated;
+grant execute on function public.admin_create_appointment(uuid, timestamptz, text, text, text) to authenticated;
 
 -- =====================================================================
 -- Dados iniciais — Studio Vitoria Farasco

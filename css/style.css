@@ -1,5 +1,14 @@
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/dm-sans-400.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/dm-sans-500.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/dm-sans-600.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/dm-sans-700.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:500;font-display:swap;src:url(../fonts/playfair-500.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:600;font-display:swap;src:url(../fonts/playfair-600.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/playfair-700.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:500;font-display:swap;src:url(../fonts/playfair-500-italic.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:600;font-display:swap;src:url(../fonts/playfair-600-italic.woff2) format("woff2")}
 :root{
-  --bg:#ffffff;--surface:#ffffff;--ink:#242220;--muted:#8a837e;--accent:#6b625b;
+  --bg:#ffffff;--surface:#ffffff;--ink:#242220;--muted:#655d57;--accent:#6b625b;
   --accent-dark:#242220;--line:#e6e3e0;--soft:#f4f2f0;--white:#fff;
   --shadow:0 20px 60px rgba(30,28,26,.08);
   box-sizing:border-box;
@@ -145,7 +154,7 @@ em{font-style:italic;color:var(--accent)}
 .hours b{font-size:12px}
 
 .booking{background:var(--soft);color:var(--ink);text-align:center;padding:100px 25px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.booking-content{max-width:650px;margin:auto}
+.booking-content{max-width:860px;margin:auto}
 .booking .eyebrow{color:var(--accent)}
 .booking p{color:var(--muted);margin:20px auto 30px;max-width:480px;font-size:14px}
 .button.light{background:var(--surface);color:var(--ink);border:1.5px solid var(--accent)}
@@ -275,3 +284,32 @@ em{font-style:italic;color:var(--accent)}
 
 /* certificados: cartões uniformes */
 .cert-item img{aspect-ratio:3/1.15;object-fit:contain;background:#fcf9ef}
+
+/* ================= Acabamento profissional ================= */
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:#fff;padding:12px 18px;border-radius:0 0 10px 10px;z-index:100;font-weight:700;font-size:13px}
+.skip:focus{top:0}
+.site-header{background:var(--bg)}
+main:focus{outline:none}
+.hero-photo img,.about-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-photo img{object-position:50% 12%}
+.section--flush{padding-top:0}
+.section--divided{border-top:1px solid var(--line);padding-top:70px}
+.link-small{display:inline-block;margin-top:12px;font-size:12px;color:var(--accent);font-weight:700;text-decoration:underline}
+.contact-info .link-small{display:block;margin-top:6px;font-weight:600}
+.booking-note{font-size:12px;color:var(--muted);margin-top:18px}
+.table-scroll{overflow-x:auto}
+.table-scroll:focus-visible{outline-offset:2px}
+.footer-links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.footer-links a{text-decoration:underline;color:var(--accent);font-weight:600}
+.footer .footer-brand small,.footer .footer-brand span{color:var(--muted)}
+.legal{max-width:760px;margin:0 auto;padding:36px 22px 80px}
+.legal h1{font-size:clamp(30px,5vw,44px);margin-bottom:6px}
+.legal h2{font-size:22px;margin:34px 0 8px}
+.legal p,.legal li{font-size:15px;margin:8px 0;color:var(--ink)}
+.legal ul{padding-left:22px}
+.legal a{color:var(--accent);text-decoration:underline;font-weight:600}
+.legal .meta{font-size:13px;color:var(--muted)}
+.legal-head{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line);max-width:1200px;margin:0 auto}
+.ba-check a{color:var(--accent);text-decoration:underline;font-weight:700}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

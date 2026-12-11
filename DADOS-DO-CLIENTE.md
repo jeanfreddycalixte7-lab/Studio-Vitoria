@@ -45,8 +45,9 @@
 - Fontes: Playfair Display + DM Sans
 
 ## Pendências
-- **Duração real de cada serviço** (hoje provisória — ver tabela em SETUP-SUPABASE.md)
-- Criar o projeto no Supabase, rodar schema.sql/seed.sql e cadastrar o login da Vitória
-- Depoimentos reais das clientes (hoje são "Cliente exemplo")
-- Texto de bio da Vitória (hoje é placeholder)
-- Confirmar cidade no endereço e domínio próprio
+- **Duração real de cada serviço** (hoje provisória — ver tabela em SETUP-SUPABASE.md; ajuste no painel)
+- Criar o projeto no Supabase, rodar `database/tudo-em-um.sql` e cadastrar o login da Vitória
+- Depoimentos reais das clientes (a seção está escondida até existirem; o modelo está comentado no `index.html`)
+- Texto de bio definitivo da Vitória (hoje há um texto simples sobre a formação, sem inventar trajetória)
+- Confirmar a **cidade e o CEP** do endereço (o site mostra só rua e bairro)
+- Domínio próprio (opcional) e revisão jurídica da política de privacidade

@@ -125,4 +125,34 @@ eq "admin cancela agendamento" "$(as authenticated $ADMIN "update appointments s
 eq "admin cria bloqueio" "$(as authenticated $ADMIN "insert into blocked_times(starts_at,ends_at) values (now(),now()+interval '1 hour'); select count(*) from blocked_times" | tail -1)" "1"
 eq "NÃO-admin NÃO cria bloqueio" "$(as authenticated $USER2 "insert into blocked_times(starts_at,ends_at) values (now(),now()+interval '1 hour')" | grep -c 'row-level security')" "1"
 
+echo "== Agendamento manual (administradora) =="
+reset
+ADMIN=11111111-1111-1111-1111-111111111111; USER2=22222222-2222-2222-2222-222222222222
+q "insert into auth.users(id,email) values ('$ADMIN','admin@x'),('$USER2','user@x') on conflict do nothing; insert into profiles(id,full_name) values ('$ADMIN','Vitória') on conflict do nothing" >/dev/null
+as() { su postgres -c "psql -d $DB -Atq -v ON_ERROR_STOP=0" <<< "set role $1; select set_config('request.jwt.claims','{\"sub\":\"$2\"}',false); $3" 2>&1 | tail -n +2; }
+am() { as authenticated $ADMIN "select admin_create_appointment('$SVC','$1'::timestamptz,'$2','$3',${4:-null})"; }
+eq "admin cria agendamento manual" "$(js "$(am "$(ts $MON 14:00)" 'Cliente Telefone' '(11) 97777-6666')" ok)" "True"
+eq "telefone salvo só com dígitos" "$(q "select customer_phone from appointments where customer_name='Cliente Telefone'")" "11977776666"
+eq "agendamento manual ocupa o horário no site" "$(slots $SVC $MON | cut -d, -f1-2)" "16:00,16:30"
+eq "mesmo horário recusado (sem duplicar)" "$(js "$(am "$(ts $MON 14:00)" 'Outra' '11966665555')" error)" "slot_taken"
+eq "sobreposição parcial recusada" "$(js "$(am "$(ts $MON 15:00)" 'Outra' '11966665555')" error)" "slot_taken"
+R=$(book $SVC "$(ts $MON 16:00)" "Cliente Online" "11955554444")
+eq "cliente online agenda depois" "$(js "$R" ok)" "True"
+eq "admin não consegue sobrepor reserva online" "$(js "$(am "$(ts $MON 16:30)" 'Outra' '11966665555')" error)" "slot_taken"
+eq "admin pode agendar fora do expediente (domingo)" "$(js "$(am "$(ts $SUN 10:00)" 'Domingo Especial' '11944443333')" ok)" "True"
+eq "admin pode agendar dentro da antecedência mínima" "$(js "$(as authenticated $ADMIN "select admin_create_appointment('$SVC', date_trunc('minute', now() + interval '30 minutes'), 'Encaixe', '11933332222', null)")" ok)" "True"
+eq "horário no passado recusado" "$(js "$(as authenticated $ADMIN "select admin_create_appointment('$SVC', now() - interval '5 hours', 'Passado', '11922221111', null)")" error)" "in_past"
+q "insert into blocked_times(starts_at,ends_at) values ('$(ts $SAT 09:00)','$(ts $SAT 12:00)')" >/dev/null
+eq "horário bloqueado recusado" "$(js "$(am "$(ts $SAT 10:00)" 'Bloq' '11911112222')" error)" "blocked"
+eq "telefone inválido recusado" "$(js "$(am "$(ts $SAT 13:00)" 'Ana' '123')" error)" "invalid_phone"
+eq "nome vazio recusado" "$(js "$(am "$(ts $SAT 13:00)" ' ' '11911112222')" error)" "invalid_name"
+eq "usuária logada SEM perfil admin é barrada" "$(js "$(as authenticated $USER2 "select admin_create_appointment('$SVC','$(ts $SAT 13:00)'::timestamptz,'Intrusa','11911112222',null)")" error)" "forbidden"
+eq "visitante (anon) não pode chamar a função" "$(as anon '' "select admin_create_appointment('$SVC','$(ts $SAT 13:00)'::timestamptz,'Intrusa','11911112222',null)" | grep -c 'permission denied')" "1"
+eq "nada foi criado pelas tentativas barradas" "$(q "select count(*) from appointments where customer_name in ('Intrusa','Bloq','Passado','Outra')")" "0"
+eq "admin edita duração/preço/ativo de serviço" "$(as authenticated $ADMIN "update services set duration_minutes=90, price_cents=12345, active=false where id='$SVC150'; select duration_minutes||'/'||price_cents||'/'||active from services where id='$SVC150'" | tail -1)" "90/12345/false"
+eq "visitante NÃO vê serviço desativado" "$(as anon '' "select count(*) from services where id='$SVC150'")" "0"
+eq "histórico mantém preço antigo após mudar o serviço" "$(q "select price_cents from appointments where customer_name='Cliente Online'")" "10000"
+eq "usuária sem perfil admin NÃO edita serviços" "$(as authenticated $USER2 "update services set price_cents=1 where id='$SVC'; select price_cents from services where id='$SVC'" | tail -1)" "10000"
+q "update services set duration_minutes=150, price_cents=15000, active=true where id='$SVC150'" >/dev/null
+
 echo; echo "RESULTADO: $PASS passaram, $FAIL falharam"; exit $FAIL

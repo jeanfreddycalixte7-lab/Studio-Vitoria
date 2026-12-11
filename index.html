@@ -3,15 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Studio Vitória Farasco — extensão de cílios e design de sobrancelhas. Agende pelo WhatsApp.">
-  <title>Studio Vitória Farasco | BY BELIVA</title>
-  <meta property="og:title" content="Studio Vitória Farasco | BY BELIVA">
-  <meta property="og:description" content="Extensão de cílios e design de sobrancelhas. Agende pelo WhatsApp.">
-  <meta property="og:type" content="business.business">
+  <meta name="description" content="Studio Vitória Farasco: extensão de cílios (volume brasileiro, sirena, egípcio, luxo, fox eyes, mega russo) e design de sobrancelhas, henna, brow lamination e spa labial. Agende seu horário online.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Studio Vitória Farasco | Cílios e Sobrancelhas</title>
+  <meta property="og:title" content="Studio Vitória Farasco | Cílios e Sobrancelhas">
+  <meta property="og:description" content="Extensão de cílios e design de sobrancelhas. Agende seu horário online.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Studio Vitória Farasco">
   <meta property="og:locale" content="pt_BR">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="preload" href="images/vitoria-farasco.jpg" as="image" fetchpriority="high">
+  <link rel="preload" href="fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <script type="application/ld+json">
   {
@@ -20,7 +23,7 @@
     "name": "Studio Vitória Farasco",
     "description": "Extensão de cílios e design de sobrancelhas.",
     "telephone": "+5511997537881",
-    "address": {"@type": "PostalAddress", "streetAddress": "Rua Idalina Gonçalves Dias, 285", "addressLocality": "Jardim Tarumã", "addressCountry": "BR"},
+    "address": {"@type": "PostalAddress", "streetAddress": "Rua Idalina Gonçalves Dias, 285 - Jardim Tarumã", "addressCountry": "BR"},
     "openingHoursSpecification": [
       {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "14:00", "closes": "20:00"},
       {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "16:00"}
@@ -31,26 +34,29 @@
   </script>
 </head>
 <body>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <header class="site-header">
   <div class="topbar">Agende online · Atendimento personalizado</div>
 
-  <header class="header">
-    <a class="brand" href="#inicio" aria-label="Studio Vitória Farasco início">
+  <div class="header">
+    <a class="brand" href="#inicio">
       <span class="brand-name">Studio Vitória Farasco</span>
       <span class="brand-by">BY <b>BELIVA</b></span>
     </a>
 
-    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false">☰</button>
 
-    <nav class="nav" aria-label="Navegação principal">
+    <nav class="nav" id="menu" aria-label="Navegação principal">
       <a href="#servicos">Serviços</a>
       <a href="#certificacoes">Certificações</a>
       <a href="#galeria">Galeria</a>
       <a href="#contato">Contato</a>
       <a class="nav-cta" href="#agendamento">Agendar</a>
     </nav>
+  </div>
   </header>
 
-  <main>
+  <main id="conteudo" tabindex="-1">
     <section class="hero" id="inicio">
       <div class="hero-content">
         <span class="eyebrow">BELEZA · CUIDADO · EXPERIÊNCIA</span>
@@ -64,7 +70,7 @@
       </div>
       <div class="hero-visual">
         <div class="hero-photo">
-          <img src="images/vitoria-farasco.jpg" alt="Vitória Farasco, especialista em cílios e sobrancelhas" style="width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block;">
+          <img src="images/vitoria-farasco.jpg" alt="Vitória Farasco, especialista em cílios e sobrancelhas" width="800" height="1422" decoding="async" fetchpriority="high">
         </div>
         <div class="floating-card">
           <strong>Seu momento.</strong>
@@ -81,7 +87,7 @@
 
     <section class="about section" id="sobre">
       <div class="about-card">
-        <div class="about-photo"><img src="images/vitoria-farasco.jpg" alt="Vitória Farasco, especialista em cílios e sobrancelhas" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+        <div class="about-photo"><img src="images/vitoria-farasco.jpg" alt="Vitória Farasco, especialista em cílios e sobrancelhas" width="800" height="1422" decoding="async" loading="lazy"></div>
         <div class="about-text">
           <span class="eyebrow">SOBRE A PROFISSIONAL</span>
           <h2>Vitória Farasco</h2>
@@ -91,7 +97,7 @@
     </section>
 
 
-    <section class="section" id="certificacoes" style="padding-top:0;">
+    <section class="section section--flush" id="certificacoes">
       <div class="section-heading">
         <div>
           <span class="eyebrow">FORMAÇÃO</span>
@@ -101,15 +107,15 @@
       </div>
       <div class="cert-grid">
         <figure class="cert-item">
-          <img src="images/certificado-de-conclusao-de-curso-de-design-de-sobrancelhas.jpg" alt="Certificado de conclusão de curso de Design de Sobrancelhas">
+          <img src="images/certificado-de-conclusao-de-curso-de-design-de-sobrancelhas.jpg" alt="Certificado de conclusão de curso de Design de Sobrancelhas" width="690" height="158" decoding="async" loading="lazy">
           <figcaption>Design de Sobrancelhas</figcaption>
         </figure>
         <figure class="cert-item">
-          <img src="images/certificado-do-curso-profissionalizante-de-brow-lamination.jpg" alt="Certificado do curso profissionalizante de Brow Lamination">
+          <img src="images/certificado-do-curso-profissionalizante-de-brow-lamination.jpg" alt="Certificado do curso profissionalizante de Brow Lamination" width="595" height="150" decoding="async" loading="lazy">
           <figcaption>Brow Lamination</figcaption>
         </figure>
         <figure class="cert-item">
-          <img src="images/certificado-do-curso-de-hidragloss-labial.jpg" alt="Certificado do curso de Hidragloss Lábial">
+          <img src="images/certificado-do-curso-de-hidragloss-labial.jpg" alt="Certificado do curso de Hidragloss Lábial" width="615" height="200" decoding="async" loading="lazy">
           <figcaption>Hidragloss Lábial</figcaption>
         </figure>
       </div>
@@ -130,10 +136,10 @@
           <h3>Sobrancelhas</h3>
           <p>Design, henna, laminação e spa labial.</p>
           <ul>
-            <li><span>Design personalizado</span><b>R$ 30</b></li>
-            <li><span>Design com henna</span><b>R$ 40</b></li>
-            <li><span>Brow lamination</span><b>R$ 100</b></li>
-            <li><span>Spa labial</span><b>R$ 30</b></li>
+            <li><span>Design personalizado</span><b data-price="sobrancelhas|Sobrancelhas|Design Personalizado">R$ 30</b></li>
+            <li><span>Design com henna</span><b data-price="sobrancelhas|Sobrancelhas|Design com Henna">R$ 40</b></li>
+            <li><span>Brow lamination</span><b data-price="sobrancelhas|Sobrancelhas|Brow Lamination">R$ 100</b></li>
+            <li><span>Spa labial</span><b data-price="sobrancelhas|Sobrancelhas|Spa Labial">R$ 30</b></li>
           </ul>
         </article>
 
@@ -142,18 +148,18 @@
           <h3>Cílios</h3>
           <p>Extensão de cílios em diversos volumes.</p>
           <ul>
-            <li><span>Volume Brasileiro</span><b>a partir de R$ 100</b></li>
-            <li><span>Fox Eyes / Mega Russo</span><b>a partir de R$ 170</b></li>
-            <li><span>Manutenção (15 a 25 dias)</span><b>a partir de R$ 80</b></li>
+            <li><span>Volume Brasileiro</span><b data-price-min="cilios|Colocação|Volume Brasileiro">a partir de R$ 100</b></li>
+            <li><span>Fox Eyes / Mega Russo</span><b data-price-min="cilios|Colocação|Fox Eyes,Mega Russo">a partir de R$ 170</b></li>
+            <li><span>Manutenção (15 a 25 dias)</span><b data-price-min="cilios|Manutenção*|*">a partir de R$ 80</b></li>
           </ul>
-          <a href="#tabela-cilios" style="display:inline-block;margin-top:14px;font-size:11px;color:var(--accent);font-weight:700;text-decoration:underline;">Ver tabela completa ↓</a>
+          <a class="link-small" href="#tabela-cilios">Ver tabela completa ↓</a>
         </article>
       </div>
 
       <p class="price-note">O valor do seu atendimento aparece na hora de agendar.</p>
     </section>
 
-    <section class="section" id="tabela-cilios" style="border-top:1px solid var(--line);padding-top:70px;">
+    <section class="section section--divided" id="tabela-cilios">
       <div class="section-heading">
         <div>
           <span class="eyebrow">TABELA DE VALORES</span>
@@ -161,18 +167,18 @@
         </div>
         <p>Manutenção sugerida a cada 15, 20 ou 25 dias, conforme o cuidado com o volume aplicado.</p>
       </div>
-      <div style="overflow-x:auto;">
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Tabela de valores dos cílios">
         <table class="price-table">
           <thead>
             <tr><th>Volume</th><th>Colocação</th><th>Manut. 15 dias</th><th>Manut. 20 dias</th><th>Manut. 25 dias</th></tr>
           </thead>
           <tbody>
-            <tr><td>Volume Brasileiro</td><td>R$ 100</td><td>R$ 80</td><td>R$ 85</td><td>R$ 90</td></tr>
-            <tr><td>Volume Sirena</td><td>R$ 135</td><td>R$ 105</td><td>R$ 115</td><td>R$ 120</td></tr>
-            <tr><td>Volume Egípcio</td><td>R$ 135</td><td>R$ 105</td><td>R$ 115</td><td>R$ 120</td></tr>
-            <tr><td>Volume Luxo</td><td>R$ 150</td><td>R$ 120</td><td>R$ 130</td><td>R$ 140</td></tr>
-            <tr><td>Fox Eyes</td><td>R$ 170</td><td>R$ 140</td><td>R$ 145</td><td>R$ 155</td></tr>
-            <tr><td>Mega Russo</td><td>R$ 170</td><td>R$ 140</td><td>R$ 145</td><td>R$ 155</td></tr>
+            <tr><td>Volume Brasileiro</td><td data-price="cilios|Colocação|Volume Brasileiro">R$ 100</td><td data-price="cilios|Manutenção de 15 dias|Volume Brasileiro">R$ 80</td><td data-price="cilios|Manutenção de 20 dias|Volume Brasileiro">R$ 85</td><td data-price="cilios|Manutenção de 25 dias|Volume Brasileiro">R$ 90</td></tr>
+            <tr><td>Volume Sirena</td><td data-price="cilios|Colocação|Volume Sirena">R$ 135</td><td data-price="cilios|Manutenção de 15 dias|Volume Sirena">R$ 105</td><td data-price="cilios|Manutenção de 20 dias|Volume Sirena">R$ 115</td><td data-price="cilios|Manutenção de 25 dias|Volume Sirena">R$ 120</td></tr>
+            <tr><td>Volume Egípcio</td><td data-price="cilios|Colocação|Volume Egípcio">R$ 135</td><td data-price="cilios|Manutenção de 15 dias|Volume Egípcio">R$ 105</td><td data-price="cilios|Manutenção de 20 dias|Volume Egípcio">R$ 115</td><td data-price="cilios|Manutenção de 25 dias|Volume Egípcio">R$ 120</td></tr>
+            <tr><td>Volume Luxo</td><td data-price="cilios|Colocação|Volume Luxo">R$ 150</td><td data-price="cilios|Manutenção de 15 dias|Volume Luxo">R$ 120</td><td data-price="cilios|Manutenção de 20 dias|Volume Luxo">R$ 130</td><td data-price="cilios|Manutenção de 25 dias|Volume Luxo">R$ 140</td></tr>
+            <tr><td>Fox Eyes</td><td data-price="cilios|Colocação|Fox Eyes">R$ 170</td><td data-price="cilios|Manutenção de 15 dias|Fox Eyes">R$ 140</td><td data-price="cilios|Manutenção de 20 dias|Fox Eyes">R$ 145</td><td data-price="cilios|Manutenção de 25 dias|Fox Eyes">R$ 155</td></tr>
+            <tr><td>Mega Russo</td><td data-price="cilios|Colocação|Mega Russo">R$ 170</td><td data-price="cilios|Manutenção de 15 dias|Mega Russo">R$ 140</td><td data-price="cilios|Manutenção de 20 dias|Mega Russo">R$ 145</td><td data-price="cilios|Manutenção de 25 dias|Mega Russo">R$ 155</td></tr>
           </tbody>
         </table>
       </div>
@@ -188,23 +194,23 @@
         <p>Resultados reais de cílios e sobrancelhas feitos no studio.</p>
       </div>
 
-      <div class="filters" role="tablist" aria-label="Categorias da galeria">
-        <button class="filter active" data-filter="todos">Todos</button>
-        <button class="filter" data-filter="cilios">Cílios</button>
-        <button class="filter" data-filter="sobrancelhas">Sobrancelhas</button>
+      <div class="filters" role="group" aria-label="Filtrar fotos da galeria">
+        <button class="filter active" type="button" data-filter="todos" aria-pressed="true">Todos</button>
+        <button class="filter" type="button" data-filter="cilios" aria-pressed="false">Cílios</button>
+        <button class="filter" type="button" data-filter="sobrancelhas" aria-pressed="false">Sobrancelhas</button>
       </div>
 
       <div class="gallery-grid">
-        <div class="gallery-item tall" data-category="cilios"><img src="images/volume-sirena.jpg" alt="Volume Sirena" style="width:100%;height:100%;object-fit:cover;display:block;"><span>Volume Sirena</span></div>
-        <div class="gallery-item" data-category="cilios"><img src="images/volume-dramatico.jpg" alt="Volume dramático" style="width:100%;height:100%;object-fit:cover;display:block;"><span>Volume dramático</span></div>
-        <div class="gallery-item" data-category="sobrancelhas"><img src="images/antes.jpg" alt="Antes" style="width:100%;height:100%;object-fit:cover;display:block;"><span>Antes</span></div>
-        <div class="gallery-item" data-category="sobrancelhas"><img src="images/depois.jpg" alt="Depois" style="width:100%;height:100%;object-fit:cover;display:block;"><span>Depois</span></div>
-        <div class="gallery-item" data-category="sobrancelhas"><img src="images/design-henna.jpg" alt="Design + Henna" style="width:100%;height:100%;object-fit:cover;display:block;"><span>Design + Henna</span></div>
-        <div class="gallery-item" data-category="cilios"><img src="images/extensao-de-cilios.jpg" alt="Extensão de cílios" style="width:100%;height:100%;object-fit:cover;display:block;"><span>Extensão de cílios</span></div>
-        <div class="gallery-item tall" data-category="sobrancelhas"><img src="images/brow-lamination.jpg" alt="Brow Lamination" style="width:100%;height:100%;object-fit:cover;display:block;"><span>Brow Lamination</span></div>
-        <div class="gallery-item" data-category="sobrancelhas"><img src="images/design-de-sobrancelha.jpg" alt="Design de sobrancelha" style="width:100%;height:100%;object-fit:cover;display:block;"><span>Design de sobrancelha</span></div>
-        <div class="gallery-item" data-category="cilios"><img src="images/volume-aplicado.jpg" alt="Volume aplicado" style="width:100%;height:100%;object-fit:cover;display:block;"><span>Volume aplicado</span></div>
-        <div class="gallery-item" data-category="cilios"><img src="images/fio-a-fio.jpg" alt="Fio a fio" style="width:100%;height:100%;object-fit:cover;display:block;"><span>Fio a fio</span></div>
+        <div class="gallery-item tall" data-category="cilios"><img src="images/volume-sirena.jpg" alt="Volume Sirena" width="565" height="765" decoding="async" loading="lazy"><span>Volume Sirena</span></div>
+        <div class="gallery-item" data-category="cilios"><img src="images/volume-dramatico.jpg" alt="Volume dramático" width="640" height="853" decoding="async" loading="lazy"><span>Volume dramático</span></div>
+        <div class="gallery-item" data-category="sobrancelhas"><img src="images/antes.jpg" alt="Antes" width="640" height="369" decoding="async" loading="lazy"><span>Antes</span></div>
+        <div class="gallery-item" data-category="sobrancelhas"><img src="images/depois.jpg" alt="Depois" width="640" height="481" decoding="async" loading="lazy"><span>Depois</span></div>
+        <div class="gallery-item" data-category="sobrancelhas"><img src="images/design-henna.jpg" alt="Design + Henna" width="640" height="846" decoding="async" loading="lazy"><span>Design + Henna</span></div>
+        <div class="gallery-item" data-category="cilios"><img src="images/extensao-de-cilios.jpg" alt="Extensão de cílios" width="640" height="647" decoding="async" loading="lazy"><span>Extensão de cílios</span></div>
+        <div class="gallery-item tall" data-category="sobrancelhas"><img src="images/brow-lamination.jpg" alt="Brow Lamination" width="640" height="757" decoding="async" loading="lazy"><span>Brow Lamination</span></div>
+        <div class="gallery-item" data-category="sobrancelhas"><img src="images/design-de-sobrancelha.jpg" alt="Design de sobrancelha" width="640" height="846" decoding="async" loading="lazy"><span>Design de sobrancelha</span></div>
+        <div class="gallery-item" data-category="cilios"><img src="images/volume-aplicado.jpg" alt="Volume aplicado" width="640" height="853" decoding="async" loading="lazy"><span>Volume aplicado</span></div>
+        <div class="gallery-item" data-category="cilios"><img src="images/fio-a-fio.jpg" alt="Fio a fio" width="640" height="1044" decoding="async" loading="lazy"><span>Fio a fio</span></div>
       </div>
     </section>
 
@@ -245,7 +251,7 @@
           <p>Estamos por aqui esperando você. Agende pelo site ou chame no WhatsApp para tirar dúvidas.</p>
         </div>
         <div class="contact-info">
-          <div><span class="info-icon">⌖</span><div><small>Endereço</small><strong>Rua Idalina Gonçalves Dias, 285<br>Jardim Tarumã</strong><a href="https://www.google.com/maps/search/?api=1&query=Rua+Idalina+Gon%C3%A7alves+Dias+285+Jardim+Tarum%C3%A3" target="_blank" rel="noopener" style="display:block;margin-top:6px;font-size:11px;color:var(--accent);text-decoration:underline;">Ver no mapa</a></div></div>
+          <div><span class="info-icon">⌖</span><div><small>Endereço</small><strong>Rua Idalina Gonçalves Dias, 285<br>Jardim Tarumã</strong><a class="link-small" href="https://www.google.com/maps/search/?api=1&query=Rua+Idalina+Gon%C3%A7alves+Dias+285+Jardim+Tarum%C3%A3" target="_blank" rel="noopener">Ver no mapa<span class="sr-only"> (abre o Google Maps)</span></a></div></div>
           <div><span class="info-icon">◷</span><div><small>Horário</small><strong>Segunda a sexta · 14h às 20h<br>Sábado · 9h às 16h</strong></div></div>
           <div><span class="info-icon">✆</span><div><small>WhatsApp</small><strong><a class="js-wa-link" href="#" target="_blank" rel="noopener">(11) 99753-7881</a></strong></div></div>
           <div><span class="info-icon">◉</span><div><small>Instagram</small><strong><a href="https://instagram.com/vitoriafarasco.designer_" target="_blank" rel="noopener">@vitoriafarasco.designer_</a></strong></div></div>
@@ -261,18 +267,19 @@
     </section>
 
     <section class="booking" id="agendamento">
-      <div class="booking-content" style="max-width:860px;">
+      <div class="booking-content">
         <span class="eyebrow">AGENDE SEU HORÁRIO</span>
         <h2>Pronta para cuidar<br>de <em>você?</em></h2>
         <p>Escolha o serviço, o dia e o horário aqui mesmo — sem precisar conversar no WhatsApp. A confirmação aparece na hora.</p>
-        <div id="booking-app" class="booking-app" aria-live="polite"></div>
-        <div id="calFallback" class="cal-fallback">
+        <div id="booking-app" class="booking-app"></div>
+        <div id="ba-status" class="sr-only" role="status"></div>
+        <div id="calFallback" class="cal-fallback" hidden>
           <div class="cal-embed">
             <iframe id="calFrame" title="Agenda online Studio Vitória Farasco" loading="lazy" src="about:blank" allow="payment"></iframe>
           </div>
-          <a class="js-cal-cta" href="#" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;font-size:11px;color:var(--accent);text-decoration:underline;">Abrir a agenda em tela cheia</a>
+          <a class="js-cal-cta link-small" href="#" target="_blank" rel="noopener">Abrir a agenda em tela cheia</a>
         </div>
-        <p style="font-size:11px;color:var(--muted);margin-top:18px;">Pagamento no local via Pix ou cartão (crédito/débito).</p>
+        <p class="booking-note">Pagamento no local via Pix ou cartão (crédito/débito).</p>
       </div>
     </section>
   </main>
@@ -288,9 +295,14 @@
       <span>Sites que valorizam o seu negócio.</span>
     </div>
     <p class="copyright">© <span id="year"></span> Studio Vitória Farasco. Todos os direitos reservados.</p>
+    <nav class="footer-links" aria-label="Links do rodapé">
+      <a href="privacidade.html">Política de privacidade</a>
+      <a class="js-wa-link" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://instagram.com/vitoriafarasco.designer_" target="_blank" rel="noopener">Instagram</a>
+    </nav>
   </footer>
 
-  <a id="waFloat" class="wa-float" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">✆</a>
+  <aside aria-label="Contato rápido"><a id="waFloat" class="wa-float" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">✆</a></aside>
 
   <script src="js/config.js"></script>
   <script src="js/api.js"></script>

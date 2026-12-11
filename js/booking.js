@@ -3,8 +3,6 @@
 (function () {
   var root = document.getElementById('booking-app');
   if (!root || !window.API || !API.enabled()) return;   // sem Supabase configurado: mantém o plano B (Cal.com)
-  var fallback = document.getElementById('calFallback');
-  if (fallback) fallback.hidden = true;
 
   var TZ = 'America/Sao_Paulo';
   var STEPS = ['Serviço', 'Data e horário', 'Seus dados', 'Confirmado'];
@@ -58,13 +56,18 @@
   function loadSlots() {
     S.slots = null; render();
     return API.rpc('get_available_slots', { p_service_id: S.svc.id, p_date: S.date })
-      .then(function (r) { S.slots = r.map(function (x) { return x.slot_start; }); })
+      .then(function (r) { S.slots = r.map(function (x) { return x.slot_start; }); announce(S.slots.length ? S.slots.length + ' horários disponíveis.' : 'Nenhum horário disponível neste dia.'); })
       .catch(function (e) { S.error = msg(e); S.slots = []; })
       .then(render);
   }
 
   /* ---------- navegação ---------- */
-  function go(step) { S.step = step; S.error = ''; render(); root.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  function announce(t) { var s = document.getElementById('ba-status'); if (s) s.textContent = t; }
+  function go(step) {
+    S.step = step; S.error = ''; render();
+    root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var hd = root.querySelector('h3'); if (hd) { hd.setAttribute('tabindex', '-1'); hd.focus({ preventScroll: true }); }
+  }
   function chooseService(sv) {
     S.svc = sv; S.date = null; S.slot = null; S.slots = null;
     var t = todayStr().split('-'); S.viewY = +t[0]; S.viewM = +t[1] - 1;
@@ -107,6 +110,7 @@
 
   function viewDate() {
     var wrap = [];
+    wrap.push(h('h3', {}, 'Escolha o dia e o horário'));
     wrap.push(h('button', { type: 'button', class: 'ba-back', onclick: function () { go(1); } }, '← Trocar serviço'));
     wrap.push(h('p', { class: 'ba-summary' }, [h('strong', {}, S.svc.group_name + ' — ' + S.svc.name), ' · ' + money(S.svc.price_cents) + ' · ' + dur(S.svc.duration_minutes)]));
     var t = todayStr().split('-'), curY = +t[0], curM = +t[1] - 1;
@@ -116,7 +120,7 @@
       h('strong', {}, monthLabel(S.viewY, S.viewM)),
       h('button', { type: 'button', 'aria-label': 'Próximo mês', onclick: function () { S.viewM++; if (S.viewM > 11) { S.viewM = 0; S.viewY++; } loadMonth(); } }, '›')
     ]);
-    var grid = h('div', { class: 'ba-cal', role: 'grid' });
+    var grid = h('div', { class: 'ba-cal', role: 'group', 'aria-label': 'Dias de ' + monthLabel(S.viewY, S.viewM) });
     ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].forEach(function (d) { grid.appendChild(h('span', { class: 'ba-dow', 'aria-hidden': 'true' }, d)); });
     var offset = new Date(Date.UTC(S.viewY, S.viewM, 1)).getUTCDay();
     var days = new Date(Date.UTC(S.viewY, S.viewM + 1, 0)).getUTCDate();
@@ -177,7 +181,7 @@
       h('label', {}, ['WhatsApp', phone]),
       h('label', {}, ['Observações', notes]),
       h('label', { class: 'ba-trap', 'aria-hidden': 'true' }, ['Site', trap]),
-      h('label', { class: 'ba-check' }, [consent, h('span', {}, 'Concordo em informar meu nome e telefone ao studio para fins de agendamento e contato sobre este atendimento.')]),
+      h('label', { class: 'ba-check' }, [consent, h('span', {}, ['Li e concordo com a ', h('a', { href: 'privacidade.html', target: '_blank', rel: 'noopener' }, 'Política de Privacidade'), ' e autorizo o uso do meu nome e telefone para este agendamento e para o contato sobre ele.'])]),
       btn
     ]);
     return [
@@ -224,14 +228,14 @@
   /* ---------- cancelar ---------- */
   function cancelBox() {
     var out = h('p', { class: 'ba-hint', role: 'status' });
-    var code = h('input', { placeholder: 'Código (8 caracteres)', maxlength: '8', required: true, autocomplete: 'off' });
-    var phone = h('input', { type: 'tel', inputmode: 'tel', placeholder: 'Seu telefone', required: true, oninput: function () { phone.value = maskPhone(phone.value); } });
+    var code = h('input', { placeholder: 'Ex.: AD1D6771', maxlength: '8', required: true, autocomplete: 'off', autocapitalize: 'characters' });
+    var phone = h('input', { type: 'tel', inputmode: 'tel', placeholder: '(11) 99999-9999', required: true, autocomplete: 'tel', oninput: function () { phone.value = maskPhone(phone.value); } });
     var f = h('form', { class: 'ba-form ba-cancel', onsubmit: function (e) {
       e.preventDefault(); out.textContent = 'Verificando…';
       API.rpc('cancel_appointment', { p_code: code.value, p_phone: phone.value })
         .then(function (r) { out.textContent = r.ok ? 'Agendamento cancelado. O horário foi liberado.' : r.message; if (r.ok) f.reset(); })
         .catch(function (er) { out.textContent = msg(er); });
-    } }, [code, phone, h('button', { type: 'submit', class: 'ba-ghost' }, 'Cancelar agendamento'), out]);
+    } }, [h('label', {}, ['Código do agendamento', code]), h('label', {}, ['Telefone usado no agendamento', phone]), h('button', { type: 'submit', class: 'ba-ghost' }, 'Cancelar agendamento'), out]);
     return h('details', { class: 'ba-cancel-wrap' }, [h('summary', {}, 'Já tem um agendamento e quer cancelar?'), f]);
   }
 
@@ -256,10 +260,27 @@
     new IntersectionObserver(function (e) { waFloat.style.visibility = e[0].isIntersecting ? 'hidden' : 'visible'; }).observe(root);
   }
 
+  function moneyShort(c) { return money(c).replace(',00', '').replace(/\u00a0/g, ' '); }
+  function syncPrices() {
+    var svc = S.services || [];
+    function find(cat, grp, name) { return svc.filter(function (s) { return s.category === cat && s.group_name === grp && s.name === name; })[0]; }
+    document.querySelectorAll('[data-price]').forEach(function (el) {
+      var p = el.getAttribute('data-price').split('|'), s = find(p[0], p[1], p[2]);
+      if (s) el.textContent = moneyShort(s.price_cents);
+    });
+    document.querySelectorAll('[data-price-min]').forEach(function (el) {
+      var p = el.getAttribute('data-price-min').split('|'), names = p[2].split(',');
+      var list = svc.filter(function (s) {
+        return s.category === p[0] && (p[1].slice(-1) === '*' ? s.group_name.indexOf(p[1].slice(0, -1)) === 0 : s.group_name === p[1]) && (p[2] === '*' || names.indexOf(s.name) > -1);
+      });
+      if (list.length) el.textContent = 'a partir de ' + moneyShort(Math.min.apply(null, list.map(function (s) { return s.price_cents; })));
+    });
+  }
+
   render();
-  loadServices().then(render).catch(function (e) {
+  loadServices().then(function () { syncPrices(); render(); }).catch(function (e) {
     root.textContent = '';
     root.appendChild(h('p', { class: 'ba-error', role: 'alert' }, msg(e)));
-    if (fallback) fallback.hidden = false;     // se a API cair, volta para o plano B
+    if (window.showCalFallback) window.showCalFallback();     // se a API cair, volta para o plano B
   });
 })();

@@ -11,7 +11,8 @@
 .adm-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
 .adm-day{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-top:10px}
 .adm-item{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:6px}
-.adm-item.is-cancelled{opacity:.55}
+.adm-item.is-cancelled{background:var(--soft)}
+.adm-item.is-cancelled .adm-time,.adm-item.is-cancelled .adm-name{text-decoration:line-through;text-decoration-thickness:1px}
 .adm-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;align-items:baseline}
 .adm-time{font-weight:700;font-size:16px}
 .adm-name{font-weight:700}
@@ -25,3 +26,16 @@
 .adm-inline{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;align-items:end}
 .adm-inline .ba-primary{min-height:46px}
 @media(max-width:600px){.adm-card{padding:16px 14px}.adm-actions>*{flex:1 1 40%}}
+.adm-search{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;margin-top:14px}
+.adm-search input,.adm-grid input,.adm-grid select,.adm-svc input[type=number]{font:inherit;font-weight:400;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);width:100%;min-height:46px}
+.adm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end}
+.adm-grid label{font-size:12px;font-weight:700;display:flex;flex-direction:column;gap:6px}
+.adm-details{margin-top:10px}
+.adm-details>summary{cursor:pointer;font-weight:700;font-size:13px;min-height:44px;display:flex;align-items:center;color:var(--accent)}
+.adm-svc{display:grid;grid-template-columns:1fr;gap:8px;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.adm-svc-name{font-weight:700;font-size:13px}
+.adm-svc-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;align-items:end}
+.adm-svc-fields label{font-size:11px;font-weight:700;display:flex;flex-direction:column;gap:4px}
+.adm-svc-fields .adm-check{flex-direction:row;align-items:center;gap:8px;min-height:46px}
+.adm-svc-fields .adm-check input{width:20px;height:20px;min-height:20px}
+.adm-saved{font-size:12px;color:#3b6b3d;font-weight:700}

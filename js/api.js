@@ -30,6 +30,15 @@
     }, function () { var e = new Error('network'); e.status = 0; throw e; });
   }
 
+  /* Plano B: agenda do Cal.com. Fica aqui (carregado antes de booking.js) para existir
+     mesmo quando a falha da API acontece instantaneamente. */
+  window.showCalFallback = function () {
+    var box = document.getElementById('calFallback'), frame = document.getElementById('calFrame');
+    if (box) box.hidden = false;
+    var url = CONFIG.calLink + '?embed=true&theme=light&layout=month_view';
+    if (frame && frame.getAttribute('src') !== url) frame.setAttribute('src', url);
+  };
+
   window.API = {
     enabled: enabled,
     call: call,
